@@ -257,7 +257,7 @@ class MontageBuilder:
             while iteration < max_iters and not approved:
                 logger.info(f"\n   🔄 Planning Iteration {iteration + 1}/{max_iters}")
                 self.plan_montage()
-                CLIP_SELECTIONS.inc(len(self.ctx.timeline.clip_sequence))
+                CLIP_SELECTIONS.inc(len(self.ctx.timeline.clips_metadata))
 
                 if max_iters > 1:
                     # SOTA 2026: Agentic Review Pass (Plan-and-ReAct)

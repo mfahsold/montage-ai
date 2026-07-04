@@ -17,7 +17,9 @@ from typing import Any
 
 def _load_legacy_config_module() -> ModuleType:
     """Load legacy `config.py` as an internal module exactly once."""
-    module_name = "src.montage_ai._legacy_config"
+    # Derive from the real parent package: importable both as `montage_ai`
+    # (container, PYTHONPATH=/app/src) and as `src.montage_ai` (repo root).
+    module_name = (__package__ or "montage_ai.config").rsplit(".", 1)[0] + "._legacy_config"
     existing = sys.modules.get(module_name)
     if existing is not None:
         return existing
