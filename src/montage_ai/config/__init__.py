@@ -17,7 +17,7 @@ from typing import Any
 
 def _load_legacy_config_module() -> ModuleType:
     """Load legacy `config.py` as an internal module exactly once."""
-    module_name = "src.montage_ai._legacy_config"
+    module_name = f"{__package__.rpartition('.')[0]}._legacy_config"
     existing = sys.modules.get(module_name)
     if existing is not None:
         return existing
